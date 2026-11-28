@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.20.2](https://github.com/eth-act/ere-guests/compare/v0.20.1...v0.20.2) (2026-11-28)
+
+
+### Bug Fixes
+
+* create releases as drafts and publish after uploading assets ([#123](https://github.com/eth-act/ere-guests/issues/123)) ([9127554](https://github.com/eth-act/ere-guests/commit/9127554b50c1be4e40356c8fb0998ae5d1ff1886))
+
 ## [0.20.1](https://github.com/eth-act/ere-guests/compare/v0.20.0...v0.20.1) (2026-11-28)
 
 
