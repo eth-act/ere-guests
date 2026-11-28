@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.20.1](https://github.com/eth-act/ere-guests/compare/v0.20.0...v0.20.1) (2026-11-28)
+
+
+### Bug Fixes
+
+* upgrade Ethrex to 33.0.0-rc.1 ([#118](https://github.com/eth-act/ere-guests/issues/118)) ([af14968](https://github.com/eth-act/ere-guests/commit/af14968ee11c02b4eb320495e008113daed82847))
+
 ## [0.20.0](https://github.com/eth-act/ere-guests/compare/v0.19.1...v0.20.0) (2026-11-23)
 
 
