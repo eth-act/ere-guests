@@ -199,7 +199,7 @@ mod tests {
         );
         assert_eq!(
             StatelessValidatorKind::Ethrex.version(),
-            Some("32.0.0-rc.1")
+            Some("33.0.0-rc.1")
         );
         assert_eq!(StatelessValidatorKind::Reth.version(), Some("0.1.0-rc.9"));
         assert_eq!(
