@@ -70,7 +70,9 @@ def change(base: float | None, head: float | None) -> str:
         mark = " :warning:"
     elif percent < -WARN_PERCENT:
         mark = " :arrow_down:"
-    return f"{percent:+.2f}%{mark}"
+    # A change that rounds to zero prints without a sign, so a tiny decrease isn't `-0.00%`.
+    rounded = f"{percent:+.2f}"
+    return f"{rounded.lstrip('+-') if float(rounded) == 0 else rounded}%{mark}"
 
 
 def comparison(base: float | None, head: float | None, unit: Callable, status: str | None = None) -> str:
@@ -133,7 +135,7 @@ def render_pair(
     details = []
     if base and head and names:
         details += [
-            f"Compared over {len(names)} blocks.",
+            f"Cost summed over the {len(names)} blocks compared.",
             "",
             "| Component | Base | Head | Change |",
             "| --- | ---: | ---: | ---: |",
