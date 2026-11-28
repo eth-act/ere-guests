@@ -107,6 +107,9 @@ jobs:
             release-body.md
           if-no-files-found: error
 
+  # Release Please creates the release as a draft (see release-please-config.json).
+  # This job uploads the assets and then publishes it, since an immutable release
+  # rejects asset uploads once it is published.
   release-assets:
     name: Update tagged release
     needs: [release-please, prepare-assets]
@@ -123,11 +126,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh release upload --repo "${{ github.repository }}" "${{ needs.release-please.outputs.tag_name }}" artifacts/* --clobber
 
-      - name: Append artifact info to release notes
+      - name: Append artifact info to release notes and publish
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release view --repo "${{ github.repository }}" "${{ needs.release-please.outputs.tag_name }}" --json body -q .body > combined-notes.md
           printf '\n\n' >> combined-notes.md
           cat release-body.md >> combined-notes.md
-          gh release edit --repo "${{ github.repository }}" "${{ needs.release-please.outputs.tag_name }}" --notes-file combined-notes.md
+          gh release edit --repo "${{ github.repository }}" "${{ needs.release-please.outputs.tag_name }}" --notes-file combined-notes.md --draft=false
