@@ -5,6 +5,7 @@
 import argparse
 import json
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 WARN_PERCENT = 1.0
@@ -45,16 +46,39 @@ def number(value: int | None) -> str:
     return "-" if value is None else f"{value:,}"
 
 
-def change(base: int | None, head: int | None) -> str:
+def billions(value: float | None) -> str:
+    return "-" if value is None else f"{value / 1e9:,.2f}"
+
+
+def mebibytes(value: int | None) -> str:
+    return "-" if value is None else f"{value / 2**20:,.1f}"
+
+
+def delta(base: float | None, head: float | None) -> float | None:
+    """Return the change from `base` to `head` in percent."""
     if not base or head is None:
+        return None
+    return (head - base) / base * 100
+
+
+def change(base: float | None, head: float | None) -> str:
+    percent = delta(base, head)
+    if percent is None:
         return "-"
-    delta = (head - base) / base * 100
     mark = ""
-    if delta > WARN_PERCENT:
+    if percent > WARN_PERCENT:
         mark = " :warning:"
-    elif delta < -WARN_PERCENT:
+    elif percent < -WARN_PERCENT:
         mark = " :arrow_down:"
-    return f"{delta:+.2f}%{mark}"
+    # A change that rounds to zero prints without a sign, so a tiny decrease isn't `-0.00%`.
+    rounded = f"{percent:+.2f}"
+    return f"{rounded.lstrip('+-') if float(rounded) == 0 else rounded}%{mark}"
+
+
+def comparison(base: float | None, head: float | None, unit: Callable, status: str | None = None) -> str:
+    """Return `base → head (change)`, with `status` in place of the change when given."""
+    note = status or change(base, head)
+    return f"{unit(base)} → {unit(head)}" + (f" ({note})" if note != "-" else "")
 
 
 def render_pair(
@@ -63,8 +87,11 @@ def render_pair(
     sides: set[str],
     base: dict | None,
     head: dict | None,
-) -> tuple[str, list[str]]:
-    """Return the overview row and the detail lines for one guest and zkVM pair."""
+) -> tuple[str, list[str], list[str] | None]:
+    """Return the overview row, the detail lines and what moved past the warning threshold.
+
+    The last item is None when the pair could not be compared.
+    """
     base_estimated, head_estimated = blocks(base, "cost"), blocks(head, "cost")
     names = set(head_estimated) & set(base_estimated) if base else set(head_estimated)
     base_costs = costs(base_estimated, names) if base else {}
@@ -87,14 +114,28 @@ def render_pair(
     if any(failed.values()):
         status += f", :warning: {sum(len(f) for f in failed.values())} failed"
 
+    base_per_block = base_total / len(names) if base_total is not None else None
+    head_per_block = head_total / len(names) if head_total is not None else None
+    base_heap, head_heap = peak_heap(base_estimated), peak_heap(head_estimated)
     row = (
-        f"| `{stateless_validator}` | `{zkvm}` | {number(base_total)} | {number(head_total)} "
-        f"| {status} | {number(peak_heap(base_estimated))} -> {number(peak_heap(head_estimated))} |"
+        f"| {stateless_validator} on {zkvm} "
+        f"| {comparison(base_per_block, head_per_block, billions, status)} "
+        f"| {comparison(base_heap, head_heap, mebibytes)} |"
     )
+    moved = None
+    if base and head and names:
+        moved = []
+        for label, base_value, head_value in [
+            ("cost", base_per_block, head_per_block),
+            ("peak heap", base_heap, head_heap),
+        ]:
+            percent = delta(base_value, head_value)
+            if percent is not None and abs(percent) > WARN_PERCENT:
+                moved.append(f"{label} {percent:+.2f}%")
     details = []
     if base and head and names:
         details += [
-            f"Compared over {len(names)} blocks.",
+            f"Cost summed over the {len(names)} blocks compared.",
             "",
             "| Component | Base | Head | Change |",
             "| --- | ---: | ---: | ---: |",
@@ -128,7 +169,7 @@ def render_pair(
     if details:
         summary = f"<details><summary>{stateless_validator} on {zkvm}</summary>"
         details = [summary, "", *details, "</details>", ""]
-    return row, details
+    return row, details, moved
 
 
 def render(reports: Path, matrix: dict) -> str:
@@ -137,14 +178,19 @@ def render(reports: Path, matrix: dict) -> str:
     for entry in matrix["include"]:
         sides.setdefault((entry["stateless_validator"], entry["zkvm"]), set()).add(entry["side"])
 
-    rows, details, measured = [], [], None
+    rows, details, moved, measured = [], [], [], None
+    compared = False
     for (stateless_validator, zkvm), pair_sides in sorted(sides.items()):
         base = read_report(reports, stateless_validator, zkvm, "base")
         head = read_report(reports, stateless_validator, zkvm, "head")
         measured = measured or head or base
-        row, pair_details = render_pair(stateless_validator, zkvm, pair_sides, base, head)
+        row, pair_details, pair_moved = render_pair(stateless_validator, zkvm, pair_sides, base, head)
         rows.append(row)
         details += pair_details
+        if pair_moved is not None:
+            compared = True
+        if pair_moved:
+            moved.append(f"{stateless_validator} on {zkvm} ({', '.join(pair_moved)})")
 
     lines = ["### Estimated guest cost", ""]
     if measured:
@@ -153,11 +199,15 @@ def render(reports: Path, matrix: dict) -> str:
             f"ending at {measured['fixture_end_block']:,}.",
             "",
         ]
+    if moved:
+        lines += [f"Moved by more than {WARN_PERCENT:g}%: {', '.join(moved)}.", ""]
+    elif compared:
+        lines += [f"No guest moved by more than {WARN_PERCENT:g}%.", ""]
     return "\n".join(
         [
             *lines,
-            "| Guest | zkVM | Base | Head | Change | Peak heap (bytes) |",
-            "| --- | --- | ---: | ---: | --- | --- |",
+            "| Guest | Cost per block (billions) | Peak heap (MiB) |",
+            "| --- | ---: | ---: |",
             *rows,
             "",
             *details,
