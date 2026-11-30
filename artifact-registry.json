@@ -2,30 +2,30 @@
     "stateless_validators": [
         {
             "name": "ethrex",
-            "version": "33.0.0-rc.1",
+            "version": "33.0.0",
             "artifacts": [
                 {
                     "zkvm": "openvm",
                     "zkvm_version": "v2.1.0-preview",
-                    "elf_url": "https://github.com/lambdaclass/ethrex/releases/download/v33.0.0-rc.1/stateless-validator-ethrex-openvm-v2.1.0-preview.elf",
+                    "elf_url": "https://github.com/lambdaclass/ethrex/releases/download/v33.0.0/stateless-validator-ethrex-openvm-v2.1.0-preview.elf",
                     "elf_sha256": "7b4af29f6b6394d0545949b87282118eb899b6347258d8b2f2025f03ec373537",
-                    "vk_url": "https://github.com/lambdaclass/ethrex/releases/download/v33.0.0-rc.1/stateless-validator-ethrex-openvm-v2.1.0-preview.vk",
+                    "vk_url": "https://github.com/lambdaclass/ethrex/releases/download/v33.0.0/stateless-validator-ethrex-openvm-v2.1.0-preview.vk",
                     "vk_sha256": "1d892000767c6647d9bd4397b7727f9d0b42b4186defb3eae52156e83c12e547"
                 },
                 {
                     "zkvm": "sp1",
                     "zkvm_version": "v6.9.0",
-                    "elf_url": "https://github.com/lambdaclass/ethrex/releases/download/v33.0.0-rc.1/stateless-validator-ethrex-sp1-v6.9.0.elf",
+                    "elf_url": "https://github.com/lambdaclass/ethrex/releases/download/v33.0.0/stateless-validator-ethrex-sp1-v6.9.0.elf",
                     "elf_sha256": "a68a6c4d16c6f37eb7d9c0c0e5619a962fa1bb0e0e67b0fc7607d10bd12fe694",
-                    "vk_url": "https://github.com/lambdaclass/ethrex/releases/download/v33.0.0-rc.1/stateless-validator-ethrex-sp1-v6.9.0.vk",
+                    "vk_url": "https://github.com/lambdaclass/ethrex/releases/download/v33.0.0/stateless-validator-ethrex-sp1-v6.9.0.vk",
                     "vk_sha256": "12621bb8f66d31472c422fd6fa167ba1efee65ff268f234cc7520014b364c3ea"
                 },
                 {
                     "zkvm": "zisk",
                     "zkvm_version": "v1.4.0-alpha",
-                    "elf_url": "https://github.com/lambdaclass/ethrex/releases/download/v33.0.0-rc.1/stateless-validator-ethrex-zisk-v1.4.0-alpha.elf",
+                    "elf_url": "https://github.com/lambdaclass/ethrex/releases/download/v33.0.0/stateless-validator-ethrex-zisk-v1.4.0-alpha.elf",
                     "elf_sha256": "3ab89a4b64ef3b91f9c02937a5e133b8a26ba8a3009b1e52a9b126f273036502",
-                    "vk_url": "https://github.com/lambdaclass/ethrex/releases/download/v33.0.0-rc.1/stateless-validator-ethrex-zisk-v1.4.0-alpha.vk",
+                    "vk_url": "https://github.com/lambdaclass/ethrex/releases/download/v33.0.0/stateless-validator-ethrex-zisk-v1.4.0-alpha.vk",
                     "vk_sha256": "677a40eba3f7937c148212378acdb48a46694aa72899204ac0012df9ad364e48"
                 }
             ]
