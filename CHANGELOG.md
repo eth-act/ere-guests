@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.20.3](https://github.com/eth-act/ere-guests/compare/v0.20.2...v0.20.3) (2026-11-30)
+
+
+### Bug Fixes
+
+* download Ethrex guests from the v33.0.0 release ([#126](https://github.com/eth-act/ere-guests/issues/126)) ([2cef48f](https://github.com/eth-act/ere-guests/commit/2cef48fdc0891a6066ae235ec95bb87f38eabdab))
+
 ## [0.20.2](https://github.com/eth-act/ere-guests/compare/v0.20.1...v0.20.2) (2026-11-28)
 
 
