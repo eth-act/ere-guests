@@ -41,7 +41,7 @@ Located in `crates/`, these provide reusable functionality for guest programs an
 
 | Guest | Catalog ID | Release | Targets Ere | OpenVM `v2.1.0-preview` | Pico `v3.1.4` | SP1 `v6.9.0` | ZisK `v1.4.0-alpha` |
 |---|---|---|---|:-:|:-:|:-:|:-:|
-| Ethrex | `0` | [`33.0.0-rc.1`](https://github.com/lambdaclass/ethrex/releases/tag/v33.0.0-rc.1) | `v0.20.0` | ✓ | | ✓ | ✓ |
+| Ethrex | `0` | [`33.0.0`](https://github.com/lambdaclass/ethrex/releases/tag/v33.0.0) | `v0.20.0` | ✓ | | ✓ | ✓ |
 | Reth | `1` | [`0.1.0-rc.9`](https://github.com/paradigmxyz/stateless/releases/tag/reth-guest-v0.1.0-rc.9) | `v0.20.1` | ✓ | ✓ | ✓ | ✓ |
 | Zesu | `2` | [`tests@v21.0.7`](https://github.com/Consensys-Incorporated/zesu-zkvm/releases/tag/tests%40v21.0.7) | `v0.20.2` | ✓ | | ✓ | ✓ |
 | Nimbus | `3` | [`v0.4.0-alpha`](https://github.com/status-im/nimbus-zkvm-guests/releases/tag/v0.4.0-alpha) | none | | | ✓ | ✓ |
