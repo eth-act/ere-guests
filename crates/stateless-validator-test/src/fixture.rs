@@ -21,7 +21,7 @@ const EEST_FIXTURES_SHA256: &str =
 const SEPOLIA_PRESET_BATCH: &str = "12049600-12049699";
 const SEPOLIA_PRESET_ARTIFACT_COUNT: usize = 100;
 const SEPOLIA_PRESET_SHA256: &str =
-    "f9b472079de19fd8e123fbb60048aaf090893e35d5a58cc43470fcc3edfe2be7";
+    "1fe5bb5790df2f8e2514429f5bbe1e0a3fac9ef5dcb048316ceba9daf137e9ab";
 /// Directory that holds the block fixtures inside every Sepolia batch archive.
 const SEPOLIA_ARCHIVE_DIR: &str = "blockchain_tests_engine";
 
