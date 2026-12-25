@@ -201,6 +201,11 @@ mod tests {
                 "0.1.0-alpha.8",
                 &[zkVMKind::SP1],
             ),
+            (
+                StatelessValidatorKind::Geth,
+                "0.1.0-alpha.1",
+                &[zkVMKind::Zisk],
+            ),
         ];
         assert_eq!(registry.stateless_validators.len(), registered.len());
 

@@ -157,6 +157,7 @@ mod tests {
                 "v1.4.0-alpha",
             ),
             (StatelessValidatorKind::Zilkworm, zkVMKind::SP1, "v6.9.0"),
+            (StatelessValidatorKind::Geth, zkVMKind::Zisk, "v1.4.0-alpha"),
         ];
         for kind in StatelessValidatorKind::iter() {
             for zkvm_kind in [

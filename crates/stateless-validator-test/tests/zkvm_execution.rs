@@ -72,6 +72,17 @@ const RETH_EXPECTED_SEPOLIA_PRESET_FAILURES: &[&str] = &[
     "witness-generator-spec-cli::block_12049671_90849d41fd2846b54b190cde8c3de2b17f9cc4bb727515f4200aed6e739020b6#payload0",
 ];
 
+// Geth rejects these valid blocks, in which withdrawals and post-execution system calls undo one
+// another's changes at the last block access index. Its block access list builder doesn't net them.
+const GETH_EXPECTED_BAL_FAILURES: &[&str] = &[
+    "tests/amsterdam/eip7928_block_level_access_lists/test_block_access_lists_cross_index.py::test_bal_post_execution_calls_net_storage_at_last_index[fork_Amsterdam-blockchain_test_engine]#payload0",
+    "tests/amsterdam/eip7928_block_level_access_lists/test_block_access_lists_cross_index.py::test_bal_withdrawals_and_dequeues_net_balance_at_last_index[fork_Amsterdam-blockchain_test_engine-forward_all]#payload0",
+    "tests/prague/eip7685_general_purpose_el_requests/test_multi_type_requests.py::test_withdrawals_credited_before_request_system_call[fork_Amsterdam-request_class_BuilderDepositRequest-blockchain_test_engine-forward_all]#payload0",
+    "tests/prague/eip7685_general_purpose_el_requests/test_multi_type_requests.py::test_withdrawals_credited_before_request_system_call[fork_Amsterdam-request_class_BuilderExitRequest-blockchain_test_engine-forward_all]#payload0",
+    "tests/prague/eip7685_general_purpose_el_requests/test_multi_type_requests.py::test_withdrawals_credited_before_request_system_call[fork_Amsterdam-request_class_ConsolidationRequest-blockchain_test_engine-forward_all]#payload0",
+    "tests/prague/eip7685_general_purpose_el_requests/test_multi_type_requests.py::test_withdrawals_credited_before_request_system_call[fork_Amsterdam-request_class_WithdrawalRequest-blockchain_test_engine-forward_all]#payload0",
+];
+
 fn expected_failures(
     stateless_validator: StatelessValidatorKind,
     zkvm: zkVMKind,
@@ -88,11 +99,13 @@ fn expected_failures(
         (StatelessValidatorKind::Nimbus, zkVMKind::SP1 | zkVMKind::Zisk) => &[],
         (StatelessValidatorKind::Nethermind, zkVMKind::SP1 | zkVMKind::Zisk) => &[],
         (StatelessValidatorKind::Zilkworm, zkVMKind::SP1) => &[],
+        (StatelessValidatorKind::Geth, zkVMKind::Zisk) => &[GETH_EXPECTED_BAL_FAILURES],
         (
             StatelessValidatorKind::Zesu
             | StatelessValidatorKind::Nimbus
             | StatelessValidatorKind::Nethermind
-            | StatelessValidatorKind::Zilkworm,
+            | StatelessValidatorKind::Zilkworm
+            | StatelessValidatorKind::Geth,
             _,
         ) => {
             panic!("{stateless_validator}-{zkvm} has no active registry artifacts")

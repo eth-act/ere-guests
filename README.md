@@ -47,6 +47,7 @@ Located in `crates/`, these provide reusable functionality for guest programs an
 | Nimbus | `3` | [`v0.4.0-alpha`](https://github.com/status-im/nimbus-zkvm-guests/releases/tag/v0.4.0-alpha) | none | | | ✓ | ✓ |
 | Nethermind | `4` | [`2.3.0-preview+6`](https://github.com/NethermindEth/nethermind/releases/tag/zkvm-guests-2.3.0-preview%2B6) | `v0.20.1` | | | ✓ | ✓ |
 | Zilkworm | `5` | [`0.1.0-alpha.8`](https://github.com/erigontech/zilkworm/releases/tag/v0.1.0-alpha.8) | `v0.19.5` | | | ✓ | |
+| Geth | `6` | [`0.1.0-alpha.1`](https://github.com/gballet/go-ethereum/releases/tag/keeper-v0.1.0-alpha.1) | `v0.20.4` | | | | ✓ |
 
 Notes on the Pico and OpenVM columns:
 

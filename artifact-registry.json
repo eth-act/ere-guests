@@ -155,6 +155,20 @@
                     "vk_sha256": "6eaba6cf3c7bc1ab700ad22b59d45aa9f0e49be31cbad401715d4f5d2ab35834"
                 }
             ]
+        },
+        {
+            "name": "geth",
+            "version": "0.1.0-alpha.1",
+            "artifacts": [
+                {
+                    "zkvm": "zisk",
+                    "zkvm_version": "v1.4.0-alpha",
+                    "elf_url": "https://github.com/gballet/go-ethereum/releases/download/keeper-v0.1.0-alpha.1/stateless-validator-geth-zisk-v1.4.0-alpha.elf",
+                    "elf_sha256": "7065619d74dd1afb7e7e4c52df72597e5d02db156578c285f4d7fb451665b0c7",
+                    "vk_url": "https://github.com/gballet/go-ethereum/releases/download/keeper-v0.1.0-alpha.1/stateless-validator-geth-zisk-v1.4.0-alpha.vk",
+                    "vk_sha256": "983ccece54fae48adc1d9028c76e9031951f80cd4e1e99170e1958174e9c431d"
+                }
+            ]
         }
     ]
 }
